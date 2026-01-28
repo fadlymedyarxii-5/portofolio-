@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="id" style="height: 100%;">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futsal Hub - Passion Meets Performance</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    .gradient-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .gradient-dark {
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .hover-scale {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-scale:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-scroll {
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-active {
+      transform: translateX(0) !important;
+    }
+
+    .search-focus {
+      transition: all 0.3s ease;
+    }
+
+    .search-focus:focus {
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .hero-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.1) 0%, transparent 50%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary {
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .mobile-menu {
+      transition: max-height 0.3s ease-in-out;
+      overflow: hidden;
+    }
+
+    .stat-number {
+      font-weight: 800;
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .loading-spinner {
+      border: 3px solid rgba(16, 185, 129, 0.2);
+      border-top: 3px solid #10b981;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .toast-message {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      animation: slideInRight 0.3s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .form-input {
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body style="height: 100%; overflow-y: auto;"><!-- Header/Navbar -->
+  <nav id="navbar" class="fixed w-full top-0 z-50 glass-effect shadow-md navbar-scroll">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20"><!-- Logo & Brand -->
+     <div class="flex items-center space-x-3">
+      <div class="w-12 h-12 gradient-primary rounded-full flex items-center justify-center"><span class="text-3xl">⚽</span>
+      </div>
+      <div>
+       <h1 id="site-title" class="text-2xl font-bold" style="background: linear-gradient(135deg, #10b981, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Futsal Hub</h1>
+       <p id="tagline" class="text-xs font-medium opacity-60">Passion Meets Performance</p>
+      </div>
+     </div><!-- Desktop Navigation -->
+     <div class="hidden md:flex items-center space-x-8"><a href="#home" class="font-medium hover:text-emerald-600 transition-colors">Beranda</a> <a href="#tentang" class="font-medium hover:text-emerald-600 transition-colors">Tentang</a> <a href="#layanan" class="font-medium hover:text-emerald-600 transition-colors">Layanan</a> <a href="#kontak" class="font-medium hover:text-emerald-600 transition-colors">Kontak</a> <button onclick="toggleSidebar()" class="px-5 py-2.5 gradient-primary text-white rounded-full font-semibold btn-primary"> Menu </button>
+     </div><!-- Mobile Menu Button --> <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden" style="max-height: 0;">
+     <div class="py-4 space-y-3"><a href="#home" class="block py-2 font-medium hover:text-emerald-600 transition-colors">Beranda</a> <a href="#tentang" class="block py-2 font-medium hover:text-emerald-600 transition-colors">Tentang</a> <a href="#layanan" class="block py-2 font-medium hover:text-emerald-600 transition-colors">Layanan</a> <a href="#kontak" class="block py-2 font-medium hover:text-emerald-600 transition-colors">Kontak</a>
+     </div>
+    </div>
+   </div>
+  </nav><!-- Sidebar -->
+  <aside id="sidebar" class="fixed right-0 top-0 h-full w-80 gradient-dark text-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300">
+   <div class="p-6 h-full flex flex-col">
+    <div class="flex justify-between items-center mb-8">
+     <h2 class="text-2xl font-bold">Menu Cepat</h2><button onclick="toggleSidebar()" class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div><!-- Search Bar in Sidebar -->
+    <div class="mb-8"><label for="sidebar-search" class="block text-sm font-medium mb-2">Pencarian</label>
+     <div class="relative"><input type="text" id="sidebar-search" placeholder="Cari layanan, artikel..." class="w-full px-4 py-3 bg-white/10 rounded-lg text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      <svg class="absolute right-3 top-3.5 w-5 h-5 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+     </div>
+    </div><!-- Quick Links -->
+    <div class="space-y-3 flex-1 overflow-y-auto"><a href="#jadwal" class="block p-4 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+      <div class="flex items-center space-x-3"><span class="text-2xl">📅</span>
+       <div>
+        <h3 class="font-semibold">Jadwal Pertandingan</h3>
+        <p class="text-sm opacity-70">Lihat jadwal terbaru</p>
+       </div>
+      </div></a> <a href="#booking" class="block p-4 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+      <div class="flex items-center space-x-3"><span class="text-2xl">🏟️</span>
+       <div>
+        <h3 class="font-semibold">Booking Lapangan</h3>
+        <p class="text-sm opacity-70">Pesan lapangan online</p>
+       </div>
+      </div></a> <a href="#komunitas" class="block p-4 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+      <div class="flex items-center space-x-3"><span class="text-2xl">👥</span>
+       <div>
+        <h3 class="font-semibold">Komunitas</h3>
+        <p class="text-sm opacity-70">Bergabung dengan pemain lain</p>
+       </div>
+      </div></a> <a href="#tips" class="block p-4 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+      <div class="flex items-center space-x-3"><span class="text-2xl">💡</span>
+       <div>
+        <h3 class="font-semibold">Tips &amp; Trik</h3>
+        <p class="text-sm opacity-70">Tingkatkan skill bermain</p>
+       </div>
+      </div></a>
+    </div><!-- Sidebar Footer -->
+    <div class="mt-6 pt-6 border-t border-white/10">
+     <p class="text-sm opacity-70 text-center">© 2024 Futsal Hub</p>
+    </div>
+   </div>
+  </aside><!-- Overlay for Sidebar -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="toggleSidebar()"></div><!-- Main Content -->
+  <main class="pt-20"><!-- Hero Section -->
+   <section id="home" class="hero-pattern py-20 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in-up">
+       <div class="inline-block px-4 py-2 bg-emerald-100 rounded-full mb-6"><span class="text-emerald-700 font-semibold text-sm">🏆 Platform Futsal Terbaik</span>
+       </div>
+       <h2 id="hero-title" class="text-5xl md:text-6xl font-bold mb-6" style="line-height: 1.1;">Bermain Futsal dengan <span class="gradient-primary" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">Gaya</span></h2>
+       <p id="hero-subtitle" class="text-xl mb-8 opacity-70">Rasakan sensasi permainan cepat, teknik tinggi, dan komunitas yang solid. Bergabunglah dengan ribuan pemain futsal di Indonesia.</p><!-- Search Bar in Hero -->
+       <div class="mb-8"><label for="hero-search" class="block text-sm font-semibold mb-2">Cari Lapangan Terdekat</label>
+        <div class="flex gap-3">
+         <div class="flex-1 relative"><input type="text" id="hero-search" placeholder="Masukkan kota atau lokasi..." class="w-full px-6 py-4 rounded-full border-2 border-gray-200 focus:border-emerald-500 focus:outline-none shadow-lg search-focus">
+          <svg class="absolute right-6 top-5 w-5 h-5 opacity-40" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+         </div><button class="px-8 py-4 gradient-primary text-white rounded-full font-semibold btn-primary shadow-lg"> Cari </button>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-4"><button id="cta-button" onclick="scrollToContact()" class="px-8 py-4 gradient-primary text-white rounded-full font-semibold btn-primary shadow-lg text-lg"> Mulai Bermain </button> <button class="px-8 py-4 bg-white border-2 border-gray-300 rounded-full font-semibold hover:border-emerald-500 transition-colors shadow-lg text-lg"> Pelajari Lebih Lanjut </button>
+       </div>
+      </div><!-- Hero Illustration -->
+      <div class="hidden md:block">
+       <div class="relative">
+        <div class="absolute inset-0 gradient-primary opacity-20 blur-3xl rounded-full"></div>
+        <svg viewbox="0 0 400 400" class="w-full relative z-10"><!-- Futsal Court --> <rect x="50" y="50" width="300" height="300" rx="20" fill="#10b981" opacity="0.1" stroke="#10b981" stroke-width="3" /> <circle cx="200" cy="200" r="50" fill="none" stroke="#10b981" stroke-width="3" opacity="0.3" /> <line x1="200" y1="50" x2="200" y2="350" stroke="#10b981" stroke-width="2" opacity="0.3" /> <!-- Players --> <circle cx="150" cy="150" r="25" fill="#059669" /> <circle cx="250" cy="180" r="25" fill="#10b981" /> <circle cx="180" cy="250" r="25" fill="#34d399" /> <!-- Ball --> <circle cx="200" cy="200" r="15" fill="#ffffff" stroke="#1f2937" stroke-width="2" /> <path d="M 195 195 L 205 195 M 200 190 L 200 210" stroke="#1f2937" stroke-width="1.5" />
+        </svg>
+       </div>
+      </div>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20">
+      <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
+       <div class="stat-number gradient-primary" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        50+
+       </div>
+       <p class="font-semibold mt-2 opacity-70">Lapangan Partner</p>
+      </div>
+      <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
+       <div class="stat-number gradient-primary" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        1200+
+       </div>
+       <p class="font-semibold mt-2 opacity-70">Anggota Aktif</p>
+      </div>
+      <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
+       <div class="stat-number gradient-primary" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        300+
+       </div>
+       <p class="font-semibold mt-2 opacity-70">Pertandingan/Bulan</p>
+      </div>
+      <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
+       <div class="stat-number gradient-primary" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        4.9
+       </div>
+       <p class="font-semibold mt-2 opacity-70">Rating Pengguna</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="tentang" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h2 id="about-title" class="text-4xl md:text-5xl font-bold mb-4">Tentang Futsal Hub</h2>
+      <p id="about-description" class="text-xl opacity-70 max-w-3xl mx-auto">Kami adalah komunitas pecinta futsal yang berdedikasi untuk menyediakan platform terbaik bagi para pemain, dari pemula hingga profesional.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+       <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6"><span class="text-3xl">🎯</span>
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Misi Kami</h3>
+       <p class="opacity-70 leading-relaxed">Membangun ekosistem futsal yang inklusif dan profesional untuk semua kalangan dengan fasilitas dan layanan terbaik.</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+       <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6"><span class="text-3xl">⚡</span>
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Keunggulan</h3>
+       <p class="opacity-70 leading-relaxed">Booking online mudah, lapangan berkualitas, komunitas aktif, dan pelatih berpengalaman siap membantu meningkatkan skill Anda.</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+       <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6"><span class="text-3xl">🌟</span>
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Visi Kami</h3>
+       <p class="opacity-70 leading-relaxed">Menjadi platform futsal nomor satu di Indonesia yang menghubungkan pemain, lapangan, dan komunitas dalam satu ekosistem.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="layanan" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Layanan Kami</h2>
+      <p class="text-xl opacity-70 max-w-3xl mx-auto">Berbagai layanan lengkap untuk mendukung hobi futsal Anda</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale"><span class="text-4xl mb-4 block">🏟️</span>
+       <h3 class="text-xl font-bold mb-3">Booking Lapangan</h3>
+       <p class="opacity-70 mb-4">Pesan lapangan favorit Anda dengan mudah dan cepat</p><a href="#kontak" class="text-emerald-600 font-semibold hover:underline">Booking Sekarang →</a>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale"><span class="text-4xl mb-4 block">👥</span>
+       <h3 class="text-xl font-bold mb-3">Cari Lawan</h3>
+       <p class="opacity-70 mb-4">Temukan lawan main atau tim untuk pertandingan seru</p><a href="#kontak" class="text-emerald-600 font-semibold hover:underline">Cari Sekarang →</a>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale"><span class="text-4xl mb-4 block">🏆</span>
+       <h3 class="text-xl font-bold mb-3">Turnamen</h3>
+       <p class="opacity-70 mb-4">Ikuti turnamen reguler dan menangkan hadiah menarik</p><a href="#kontak" class="text-emerald-600 font-semibold hover:underline">Lihat Jadwal →</a>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale"><span class="text-4xl mb-4 block">📚</span>
+       <h3 class="text-xl font-bold mb-3">Pelatihan</h3>
+       <p class="opacity-70 mb-4">Tingkatkan skill dengan pelatih profesional</p><a href="#kontak" class="text-emerald-600 font-semibold hover:underline">Daftar Kelas →</a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Form Section -->
+   <section id="kontak" class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <h2 id="contact-title" class="text-4xl md:text-5xl font-bold mb-4">Hubungi Kami</h2>
+      <p class="text-xl opacity-70">Ada pertanyaan? Kami siap membantu Anda 24/7</p>
+     </div>
+     <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+      <form id="contact-form" onsubmit="handleContactSubmit(event)">
+       <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div><label for="contact-name" class="block text-sm font-semibold mb-2">Nama Lengkap</label> <input type="text" id="contact-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl form-input focus:outline-none">
+        </div>
+        <div><label for="contact-email" class="block text-sm font-semibold mb-2">Email</label> <input type="email" id="contact-email" required placeholder="nama@email.com" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl form-input focus:outline-none">
+        </div>
+       </div>
+       <div class="mb-6"><label for="contact-phone" class="block text-sm font-semibold mb-2">Nomor Telepon</label> <input type="tel" id="contact-phone" required placeholder="08xx xxxx xxxx" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl form-input focus:outline-none">
+       </div>
+       <div class="mb-6"><label for="contact-message" class="block text-sm font-semibold mb-2">Pesan</label> <textarea id="contact-message" required rows="5" placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl form-input focus:outline-none resize-none"></textarea>
+       </div><button type="submit" id="submit-button" class="w-full py-4 gradient-primary text-white rounded-xl font-bold text-lg btn-primary shadow-lg"> Kirim Pesan </button>
+      </form><!-- Contact Messages Display -->
+      <div id="messages-section" class="mt-12 pt-8 border-t border-gray-200">
+       <h3 class="text-2xl font-bold mb-6">Pesan Terbaru</h3>
+       <div id="messages-list" class="space-y-4"><!-- Messages will be displayed here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Footer -->
+  <footer class="gradient-dark text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <div class="flex items-center space-x-3 mb-4">
+       <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center"><span class="text-2xl">⚽</span>
+       </div>
+       <h3 class="text-xl font-bold">Futsal Hub</h3>
+      </div>
+      <p class="opacity-70 text-sm">Platform terbaik untuk komunitas futsal Indonesia</p>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Navigasi</h4>
+      <ul class="space-y-2 text-sm opacity-70">
+       <li><a href="#home" class="hover:text-emerald-400 transition-colors">Beranda</a></li>
+       <li><a href="#tentang" class="hover:text-emerald-400 transition-colors">Tentang Kami</a></li>
+       <li><a href="#layanan" class="hover:text-emerald-400 transition-colors">Layanan</a></li>
+       <li><a href="#kontak" class="hover:text-emerald-400 transition-colors">Kontak</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Layanan</h4>
+      <ul class="space-y-2 text-sm opacity-70">
+       <li><a href="#booking" class="hover:text-emerald-400 transition-colors">Booking Lapangan</a></li>
+       <li><a href="#komunitas" class="hover:text-emerald-400 transition-colors">Komunitas</a></li>
+       <li><a href="#jadwal" class="hover:text-emerald-400 transition-colors">Jadwal</a></li>
+       <li><a href="#tips" class="hover:text-emerald-400 transition-colors">Tips &amp; Trik</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Hubungi Kami</h4>
+      <ul class="space-y-2 text-sm opacity-70">
+       <li>📧 info@futsalhub.id</li>
+       <li>📱 +62 812 3456 7890</li>
+       <li>📍 Jakarta, Indonesia</li>
+      </ul>
+      <div class="flex space-x-3 mt-4"><a href="#" class="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"> <span class="text-sm">f</span> </a> <a href="#" class="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"> <span class="text-sm">𝕏</span> </a> <a href="#" class="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"> <span class="text-sm">in</span> </a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 text-center">
+     <p id="footer-text" class="opacity-70 text-sm">© 2024 Futsal Hub. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    // Configuration object
+    const defaultConfig = {
+      background_color: '#ffffff',
+      surface_color: '#f9fafb',
+      text_color: '#1f2937',
+      primary_action_color: '#10b981',
+      secondary_action_color: '#059669',
+      font_family: 'Inter',
+      font_size: 16,
+      site_title: 'Futsal Hub',
+      tagline: 'Passion Meets Performance',
+      hero_title: 'Bermain Futsal dengan Gaya',
+      hero_subtitle: 'Rasakan sensasi permainan cepat, teknik tinggi, dan komunitas yang solid. Bergabunglah dengan ribuan pemain futsal di Indonesia.',
+      cta_button_text: 'Mulai Bermain',
+      about_title: 'Tentang Futsal Hub',
+      about_description: 'Kami adalah komunitas pecinta futsal yang berdedikasi untuk menyediakan platform terbaik bagi para pemain, dari pemula hingga profesional.',
+      footer_text: '© 2024 Futsal Hub. All rights reserved.',
+      contact_title: 'Hubungi Kami'
+    };
+
+    let currentRecordCount = 0;
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        currentRecordCount = data.length;
+        renderMessages(data);
+      }
+    };
+
+    // Initialize Data SDK
+    async function initDataSdk() {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) {
+        console.error('Failed to initialize Data SDK');
+      }
+    }
+
+    // Render messages
+    function renderMessages(messages) {
+      const messagesList = document.getElementById('messages-list');
+      
+      if (messages.length === 0) {
+        messagesList.innerHTML = '<p class="text-gray-400 text-center py-8">Belum ada pesan</p>';
+        return;
+      }
+
+      // Sort by timestamp, newest first
+      const sortedMessages = [...messages].sort((a, b) => 
+        new Date(b.timestamp) - new Date(a.timestamp)
+      );
+
+      messagesList.innerHTML = sortedMessages.map(msg => `
+        <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h4 class="font-bold text-lg">${escapeHtml(msg.name)}</h4>
+              <p class="text-sm text-gray-500">${escapeHtml(msg.email)} • ${escapeHtml(msg.phone)}</p>
+            </div>
+            <button 
+              onclick="deleteMessage('${msg.__backendId}')"
+              class="text-red-500 hover:text-red-700 transition-colors p-2"
+              title="Hapus pesan"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+            </button>
+          </div>
+          <p class="text-gray-700 leading-relaxed">${escapeHtml(msg.message)}</p>
+          <p class="text-xs text-gray-400 mt-3">${formatDate(msg.timestamp)}</p>
+        </div>
+      `).join('');
+    }
+
+    // Handle contact form submission
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      
+      // Check record limit
+      if (currentRecordCount >= 999) {
+        showToast('Batas maksimum 999 pesan telah tercapai. Silakan hapus beberapa pesan terlebih dahulu.', 'error');
+        return;
+      }
+
+      const submitButton = document.getElementById('submit-button');
+      const originalText = submitButton.innerHTML;
+      
+      // Show loading state
+      submitButton.disabled = true;
+      submitButton.innerHTML = '<div class="flex items-center justify-center space-x-2"><div class="loading-spinner"></div><span>Mengirim...</span></div>';
+
+      const name = document.getElementById('contact-name').value;
+      const email = document.getElementById('contact-email').value;
+      const phone = document.getElementById('contact-phone').value;
+      const message = document.getElementById('contact-message').value;
+
+      const contactData = {
+        id: generateId(),
+        name: name,
+        email: email,
+        phone: phone,
+        message: message,
+        timestamp: new Date().toISOString()
+      };
+
+      const result = await window.dataSdk.create(contactData);
+
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalText;
+
+      if (result.isOk) {
+        showToast('Pesan berhasil dikirim! Kami akan segera menghubungi Anda.', 'success');
+        document.getElementById('contact-form').reset();
+      } else {
+        showToast('Gagal mengirim pesan. Silakan coba lagi.', 'error');
+      }
+    }
+
+    // Delete message
+    async function deleteMessage(backendId) {
+      const messages = document.querySelectorAll('#messages-list > div');
+      const messageDiv = Array.from(messages).find(el => 
+        el.querySelector('button[onclick*="' + backendId + '"]')
+      );
+      
+      if (messageDiv) {
+        messageDiv.style.opacity = '0.5';
+        messageDiv.style.pointerEvents = 'none';
+      }
+
+      // Find the full message object
+      const allData = await getCurrentData();
+      const messageToDelete = allData.find(msg => msg.__backendId === backendId);
+
+      if (!messageToDelete) {
+        if (messageDiv) {
+          messageDiv.style.opacity = '1';
+          messageDiv.style.pointerEvents = 'auto';
+        }
+        showToast('Pesan tidak ditemukan.', 'error');
+        return;
+      }
+
+      const result = await window.dataSdk.delete(messageToDelete);
+
+      if (!result.isOk) {
+        if (messageDiv) {
+          messageDiv.style.opacity = '1';
+          messageDiv.style.pointerEvents = 'auto';
+        }
+        showToast('Gagal menghapus pesan. Silakan coba lagi.', 'error');
+      } else {
+        showToast('Pesan berhasil dihapus.', 'success');
+      }
+    }
+
+    // Helper function to get current data
+    let cachedData = [];
+    const getCurrentData = () => Promise.resolve(cachedData);
+    
+    // Update cached data in onDataChanged
+    const originalOnDataChanged = dataHandler.onDataChanged;
+    dataHandler.onDataChanged = function(data) {
+      cachedData = data;
+      originalOnDataChanged.call(this, data);
+    };
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const existingToast = document.querySelector('.toast-message');
+      if (existingToast) {
+        existingToast.remove();
+      }
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.style.backgroundColor = type === 'success' ? '#10b981' : '#ef4444';
+      toast.style.color = 'white';
+      toast.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <span class="text-xl">${type === 'success' ? '✓' : '✕'}</span>
+          <span class="font-semibold">${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Utility functions
+    function generateId() {
+      return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatDate(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleDateString('id-ID', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    // Toggle sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      
+      sidebar.classList.toggle('sidebar-active');
+      overlay.classList.toggle('hidden');
+      
+      document.body.style.overflow = sidebar.classList.contains('sidebar-active') ? 'hidden' : 'auto';
+    }
+
+    // Toggle mobile menu
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const isOpen = mobileMenu.style.maxHeight !== '0px' && mobileMenu.style.maxHeight !== '';
+      
+      mobileMenu.style.maxHeight = isOpen ? '0px' : '500px';
+    }
+
+    // Scroll to contact
+    function scrollToContact() {
+      document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+      } else {
+        navbar.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
+      }
+    });
+
+    // Element SDK Implementation
+    async function onConfigChange(config) {
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Inter, system-ui, -apple-system, sans-serif';
+
+      // Apply colors
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+
+      // Apply fonts
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      // Update text content
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('hero-title').innerHTML = (config.hero_title || defaultConfig.hero_title).replace('Gaya', '<span class="gradient-primary" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">Gaya</span>');
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('cta-button').textContent = config.cta_button_text || defaultConfig.cta_button_text;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+
+      // Apply primary action color
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      
+      document.querySelectorAll('.gradient-primary').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      });
+
+      // Apply button colors
+      document.querySelectorAll('.btn-primary').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      });
+
+      // Apply surface color
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      document.querySelectorAll('section:nth-child(even)').forEach(section => {
+        section.style.backgroundColor = surfaceColor;
+      });
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['tagline', config.tagline || defaultConfig.tagline],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['about_description', config.about_description || defaultConfig.about_description],
+          ['footer_text', config.footer_text || defaultConfig.footer_text],
+          ['contact_title', config.contact_title || defaultConfig.contact_title]
+        ])
+      });
+    }
+
+    // Initialize app
+    initDataSdk();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a1550f3f132fe14',t:'MTc2MzYxNDExOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+    
+  </body>
+  
+</html>
